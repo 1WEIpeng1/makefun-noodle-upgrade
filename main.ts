@@ -10,6 +10,11 @@ METHOD (10 min, med-high): 1) Boil water; stir in sachet, miso, soy, garlic, gin
 VARIATIONS: (a) Tom yum: swap miso for tom yum paste, add lime. (b) Carbonara: drain noodles, toss with soup powder, 30 g cheese, raw egg off heat until glossy.
 TIPS: (1) Never cook in plain water - the broth is the upgrade. (2) Warm the bowl so soup stays hot. (3) Egg last; eat within 5 min, before noodles go soggy.`;
 
+// The gate accepts 1 to 1000 characters; refuse to write an over-long text.
+if (entry.length < 1 || entry.length > 1000) {
+  throw new Error(`entry is ${entry.length} characters, limit 1000`);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", entry, "utf8");
 chmodSync("/output/entry.txt", 0o644);
